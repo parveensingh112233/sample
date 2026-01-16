@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Explore Amazing Destinations</title>
+    <meta content='index, follow' name='robots'/>
+    <link rel="canonical" href="">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+        
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            flex-wrap: wrap;
+        }
+        
+        .logo-link {
+            text-decoration: none;
+        }
+        
+        .logo {
+            height: 55px;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+            filter: brightness(0.9);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-icons a {
+            color: #2c3e50;
+            font-size: 22px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f0f0;
+        }
+        
+        .social-icons a:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.3em;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        /* Blog Grid Container */
+        .blog-container {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 40px;
+        }
+        
+        .section-title {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 50px;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        /* Blog Card */
+        .blog-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+        
+        .blog-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .blog-card:hover .blog-image {
+            transform: scale(1.1);
+        }
+        
+        .blog-content {
+            padding: 25px;
+        }
+        
+        .blog-category {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .blog-title {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+        
+        .blog-card:hover .blog-title {
+            color: #667eea;
+        }
+        
+        .blog-excerpt {
+            color: #555;
+            font-size: 1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #888;
+            font-size: 0.9em;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .read-more {
+            color: #667eea;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s ease;
+        }
+        
+        .blog-card:hover .read-more {
+            gap: 12px;
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: #2c3e50;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 15px 20px;
+            }
+            
+            .logo {
+                height: 45px;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .social-icons {
+                width: 100%;
+                justify-content: center;
+                padding-top: 15px;
+                border-top: 1px solid #e0e0e0;
+            }
+            
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .hero p {
+                font-size: 1.1em;
+            }
+            
+            .blog-container {
+                padding: 0 20px;
+                margin: 40px auto;
+            }
+            
+            .section-title {
+                font-size: 2em;
+            }
+            
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 50px 20px;
+            }
+            
+            .hero h1 {
+                font-size: 1.6em;
+            }
+            
+            .section-title {
+                font-size: 1.6em;
+            }
+            
+            .blog-title {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="https://www.traveljunky.in" class="logo-link">
+                <img src="https://media.traveljunky.in/website-assets/static/logo/dashboard-logo.PNG" alt="Travel Junky Logo" class="logo">
+            </a>
+            
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="https://www.traveljunky.in/contact-us">Contact Us</a>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/traveljunky7" target="_blank" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/traveljunky7" target="_blank" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Travel Junky Blog</h1>
+        <p>Discover amazing destinations, travel tips, and honest reviews to make your journey unforgettable</p>
+    </section>
+
+    <!-- Blog Grid -->
+    <div class="blog-container">
+        <h2 class="section-title">Latest Articles</h2>
+        
+        <div class="blog-grid">
+            <!-- Blog Card 1 -->
+            <a href="singapore-affordable-couples.html" class="blog-card">
+                <img src="https://media.traveljunky.in/packages/singapore-chronicles-from-streets-to-skyscrapers/gallery/652f6fbcd468e.png" alt="Singapore Affordable for Couples" class="blog-image">
+                <div class="blog-content">
+                    <span class="blog-category">Singapore</span>
+                    <h3 class="blog-title">Is Singapore Affordable for Couples?</h3>
+                    <p class="blog-excerpt">Singapore looks amazing but feels costly. The shining skyline, luxury malls, and famous attractions give that impression at first...</p>
+                    <div class="blog-meta">
+                        <span>5 min read</span>
+                        <span class="read-more">Read More <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Blog Card 2 - Add more blogs here -->
+            <a href="japan-first-timer-itinerary.html" class="blog-card">
+                <img src="https://media.traveljunky.in/website-assets/packages/japan-tour-itinerary-blending-modern-cities-timeless-traditions/gallery/695e5ffe1884d.jpg" alt="Japan First Timer Itinerary" class="blog-image">
+                <div class="blog-content">
+                    <span class="blog-category">Japan</span>
+                    <h3 class="blog-title">Which Japan Tour Itinerary Works Best for First Timers?</h3>
+                    <p class="blog-excerpt">Someone somewhere is staring at WhatsApp messages, three browser tabs open, and a spreadsheet that started simple and now looks like a CA's nightmare...</p>
+                    <div class="blog-meta">
+                        <span>4 min read</span>
+                        <span class="read-more">Read More <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Blog Card 3 -->
+            <a href="best-season-to-visit-vietnam.html" class="blog-card">
+                <img src="https://media.traveljunky.in/website-assets/packages/phu-quoc-honeymoon-couple-tour-packages/gallery/68f0a085a81b2.jpg" alt="Best for Vietnam Honeymoon Tours" class="blog-image">
+                <div class="blog-content">
+                    <span class="blog-category">Honeymoon</span>
+                    <h3 class="blog-title">Which Season Is Best for Vietnam Honeymoon Tours?</h3>
+                    <p class="blog-excerpt">A thoughtfully planned Vietnam honeymoon tours experience is less about chasing ideal weather and more about choosing the version of Vietnam that mirrors your rhythm as a couple...</p>
+                    <div class="blog-meta">
+                        <span>6 min read</span>
+                        <span class="read-more">Read More <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Blog Card 4 -->
+            <a href="family-choosing-vietnam.html" class="blog-card">
+                <img src="https://media.traveljunky.in/packages/vietnam-honeymoon-trip-a-romantic-escape-to-hanoi-ninh-binh-and-halong-bay/gallery/68d1238ec83b6.JPG" alt="Families Choosing Vietnam Over Singapore" class="blog-image">
+                <div class="blog-content">
+                    <span class="blog-category">Vietnam</span>
+                    <h3 class="blog-title">Why Are Families Choosing Vietnam Over Singapore?</h3>
+                    <p class="blog-excerpt">A Vietnam tour package answers this question in small but persuasive moments. A child learning to cross the street in Hanoi by reading the flow instead of traffic lights....</p>
+                    <div class="blog-meta">
+                        <span>7 min read</span>
+                        <span class="read-more">Read More <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Blog Card 5 -->
+            <a href="singapore-cable-car.html" class="blog-card">
+                <img src="https://media.traveljunky.in/packages/singapore-vacation-packages-with-sentosa-kuala-lumpur/gallery/689ae6bd50fd3.jpg" alt="Singapore Cable Car Ride" class="blog-image">
+                <div class="blog-content">
+                    <span class="blog-category">Singapore</span>
+                    <h3 class="blog-title">Singapore Cable Car Ride: Is It Worth Trying?</h3>
+                    <p class="blog-excerpt">This question often comes up while planning a Singapore tour package, where famous attractions are neatly listed but not always emotionally explained...</p>
+                    <div class="blog-meta">
+                        <span>8 min read</span>
+                        <span class="read-more">Read More <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Blog Card 6 -->
+            <a href="japan-tour-package.html" class="blog-card">
+                <img src="https://media.traveljunky.in/website-assets/packages/japan-tour-itinerary-blending-modern-cities-timeless-traditions/gallery/695e5ffe1884d.jpg" alt="Japan Trip Packages" class="blog-image">
+                <div class="blog-content">
+                    <span class="blog-category">Japan</span>
+                    <h3 class="blog-title">Why Are Japan Trip Packages Becoming Popular With Indians?</h3>
+                    <p class="blog-excerpt">Someone books Japan tour packages almost on impulse—because cherry blossom photos popped up on Instagram. Then a cousin goes. Then a colleague from office...</p>
+                    <div class="blog-meta">
+                        <span>5 min read</span>
+                        <span class="read-more">Read More <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const nav = document.querySelector('.nav-container');
+            const navLinks = document.getElementById('navLinks');
+            
+            if (!nav.contains(event.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
